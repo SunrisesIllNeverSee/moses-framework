@@ -1,9 +1,9 @@
 # Commitment Theory — Falsification Protocol
 # The conservation law is falsifiable. This file specifies the protocol.
 version: "0.1.0"
-last_updated: "2026-08-20"
+last_updated: "2026-12-02"
 canonical_source: "v05 paper Section 4 (10.5281/zenodo.20029607); P-000 Proposition 5.3"
-governance: "Canonical — do not modify without owner approval."
+governance: "Canonical — do not modify without owner approval. Reconciled with the public falsifier on 2026-12-02 with owner approval."
 
 falsification_protocol:
 
@@ -13,9 +13,21 @@ falsification_protocol:
     statement: "C(T_gov(S)) = C(S)"
     refutation_condition: "F_10(S) < tau for a non-trivial fraction of samples under the enforced regime, using a reasonable oracle."
     observable: "min-aggregated Jaccard + cosine + NLI bidirectional entailment"
-    threshold: "tau (pinned in harness)"
+    threshold: "tau (not pinned to a value in this file)"
+    public_falsifier_note: >-
+      The public falsifier (commitment-conservation repo, falsifier/) tests a
+      different, comparative proposition (P1: the enforced run beats the baseline
+      by a mean final-fidelity gap of at least 0.1) on a SIMULATED channel. It
+      does not evaluate F_10 < tau. On that channel P1 holds at drift <= 0.2 and
+      breaks at the default 0.4. Its own numbers are separate criteria: gate and
+      stability threshold 0.6, P1 gap 0.1, and a 20-point stability-improvement
+      criterion in its protocol runner. Its "NLI" check is a structural proxy, not
+      an NLI model; its Jaccard is over canonical commitment sets and its cosine
+      is TF-IDF over concatenated commitments. These are simulator-specific
+      definitions of the three components. The simulated gate reads C(S); the
+      paper's gate does not.
     transformation_suite: "Pinned in harness — compression, paraphrase, translation, abstraction, recursion"
-    corpus: "canonical_corpus.json (20 signals) + experiment corpora"
+    corpus: "canonical_corpus.json (20 signals, experiments EXP-003) + experiment corpora; the falsifier corpus v2.0.0 has 25 signals"
 
     protocol_steps:
       - step: 1
@@ -47,7 +59,8 @@ falsification_protocol:
     replication:
       harness_doi: "10.5281/zenodo.19109397"
       harness_url: "https://huggingface.co/burnmydays/commitment_conservation_harness"
-      corpus: "canonical_corpus.json (20 signals) + experiment corpora"
+      demo_url: "https://huggingface.co/spaces/burnmydays/commitment-conservation-demo"  # Space with the simulated-channel falsifier; harness_url is the model repository
+      corpus: "canonical_corpus.json (20 signals, experiments EXP-003) + experiment corpora; the falsifier corpus v2.0.0 has 25 signals"
       note: "Any party may substitute a stronger oracle or design adversarial signals."
 
   # === Second Law (LAW-2) ===
@@ -76,7 +89,7 @@ falsification_protocol:
       status: ACKNOWLEDGED
 
     - gap: "Definitional vs empirical status"
-      description: "If commitment is defined as what survives identity-preserving transformation, and identity-preserving is defined as preserves commitment, conservation is tautological. The paper's response (the gate doesn't have access to C(S)) is structurally correct but only partially convincing — the extractor and gate are co-designed."
+      description: "If commitment is defined as what survives identity-preserving transformation, and identity-preserving is defined as preserves commitment, conservation is tautological. The paper's response (the gate doesn't have access to C(S)) is structurally correct but only partially convincing — the extractor and gate are co-designed. In the public falsifier's simulator the gate does read C(S) (extracted once from the original text); the paper's gate does not."
       implication: "The formal status depends on whether the equivalence oracle is genuinely independent of the commitment extractor."
       status: DEEPEST_UNRESOLVED_ISSUE
       mitigation: "Parameterized by oracle. Critics substitute their own. If conservation fails under a critic's oracle, the law is falsified."
